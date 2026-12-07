@@ -2,7 +2,7 @@
 # Geofencing base for HR attendance modules.
 #
 # Shared code used by both hr_attendance_mobile_app (Flutter app backend)
-# and hr_face_attendance (face recognition kiosk). Extracted verbatim from
+# andamcs_hr_face_attendance (face recognition kiosk). Extracted verbatim from
 # these two modules so the geofencing logic exists only once.
 #
 # The geolocation implementation originates from ForgeFlow S.L.
@@ -17,7 +17,7 @@ Per-employee geofencing for attendance:
 - out_of_range flag on past attendances with Google Maps shortcut buttons
 - "Allowed distance" setting under Attendance
 
-Used by hr_attendance_mobile_app and hr_face_attendance.
+Used by hr_attendance_mobile_app and amcs_hr_face_attendance.
 """,
     'version': '19.0.1.1.0',
     'license': 'AGPL-3',

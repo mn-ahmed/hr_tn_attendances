@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Employee geolocation fields shared by hr_attendance_mobile_app and
-# hr_face_attendance. Mobile-app-specific extras (mobile_token) and
+# amcs_hr_face_attendance. Mobile-app-specific extras (mobile_token) and
 # face-specific extras (face_encoding) live in their own modules.
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError

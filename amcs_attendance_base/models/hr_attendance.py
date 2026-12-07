@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Geofencing and distance computation on hr.attendance.
-# Shared by hr_attendance_mobile_app and hr_face_attendance: both controllers
+# Shared by hr_attendance_mobile_app and amcs_hr_face_attendance: both controllers
 # call _verify_location_before_attendance() BEFORE any attendance record is
 # written when the employee has geofencing enabled, and _check_company_range()
 # flags out_of_range attendances afterwards.
