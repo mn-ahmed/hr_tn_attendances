@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_attendance_tree_view_map_geolocation" model="ir.ui.view">
+        <field name="name">hr.attendance.location</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="." position="attributes">
+                <attribute name="decoration-warning">out_of_range</attribute>
+            </xpath>
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="out_of_range" invisible="1"/>
+                <button name="action_in_attendance_maps" string="Check In"
+                        class="btn-primary" type="object"
+                        icon="fa-map-marker"
+                        groups="hr.group_hr_manager"/>
+                <button name="action_out_attendance_maps" string="Check Out"
+                        class="btn-danger" type="object" icon="fa-map-marker"
+                        invisible="check_out == False"
+                        groups="hr.group_hr_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

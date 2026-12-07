@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- face_encoding: Odoo 19 removed coach_id from the employee form,
+       so anchor to the Settings page instead -->
+  <record id="hr_employee_form_inherit" model="ir.ui.view">
+    <field name="name">hr.employee.form.inherit</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='hr_settings']//group[@name='user']" position="after">
+        <group string="Face Recognition" name="face_recognition" invisible="1">
+          <field name="face_encoding" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

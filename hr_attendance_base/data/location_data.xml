@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Decimal precision used by every geolocation Float field
+         (digits="Location") in hr_attendance_base and its dependents. -->
+    <record forcecreate="True" id="decimal_geolocation" model="decimal.precision">
+        <field name="name">Location</field>
+        <field name="digits" eval="7" />
+    </record>
+</odoo>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Face Attendance Kiosk - Odoo</title>
+</head>
+
+<body style="font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background-color: #f8fafc; color: #0f172a; line-height: 1.6;">
+
+<!-- HERO BANNER -->
+<div style="background-color: #0f172a; color: white; padding: 70px 20px; text-align: center; border-bottom: 5px solid #4f46e5;">
+    <h1 style="margin: 0; font-size: 38px; color: white; letter-spacing: -0.5px;"><b>Face Attendance Kiosk</b></h1>
+    <p style="font-size: 18px; margin-top: 15px; color: #cbd5e1; max-width: 800px; margin-left: auto; margin-right: auto;">
+        Le pointage par visage, sur n'importe quel appareil. Transformez un téléphone, une tablette ou un ordinateur équipé d'une caméra en kiosque de pointage. L'employé regarde la caméra — le serveur reconnaît le visage, vérifie le périmètre GPS et enregistre l'entrée ou la sortie dans Odoo.
+    </p>
+    <div style="margin-top: 25px; text-align: center;">
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background-color: #4f46e5; color: white; font-size: 13px; font-weight: 600; margin: 4px;">Odoo 19</span>
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background-color: #06b6d4; color: white; font-size: 13px; font-weight: 600; margin: 4px;">Reconnaissance faciale</span>
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background-color: #475569; color: white; font-size: 13px; font-weight: 600; margin: 4px;">GPS Geofencing</span>
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background-color: #10b981; color: white; font-size: 13px; font-weight: 600; margin: 4px;">Android</span>
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background-color: #f59e0b; color: white; font-size: 13px; font-weight: 600; margin: 4px;">Hors ligne</span>
+    </div>
+    
+    <p style="margin-top: 30px; font-size: 13px; color: #94a3b8; letter-spacing: 0.5px;">
+        <span style="border-top: 1px solid #334155; padding-top: 12px; display: inline-block;">
+            Développé par <span style="font-weight: 600; color: #38bdf8;">Ahmed Mnasri</span> — <a href="https://amcs.tn" style="color: #38bdf8;">amcs.tn</a> · Module Odoo 19
+        </span>
+    </p>
+</div>
+
+<div style="padding: 40px 20px; max-width: 1100px; margin: auto;">
+
+    <!-- STATS STRIP -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+            <tr>
+                <td style="width: 25%; padding: 10px; border-right: 1px solid #e2e8f0;">
+                    <div style="font-size: 26px; color: #0f172a; font-weight: 700; margin-bottom: 4px;">128</div>
+                    <div style="font-size: 13px; color: #64748b;">dimensions dlib par encodage</div>
+                </td>
+                <td style="width: 25%; padding: 10px; border-right: 1px solid #e2e8f0;">
+                    <div style="font-size: 26px; color: #0f172a; font-weight: 700; margin-bottom: 4px;">0.5</div>
+                    <div style="font-size: 13px; color: #64748b;">tolérance faciale par défaut</div>
+                </td>
+                <td style="width: 25%; padding: 10px; border-right: 1px solid #e2e8f0;">
+                    <div style="font-size: 26px; color: #0f172a; font-weight: 700; margin-bottom: 4px;">100 m</div>
+                    <div style="font-size: 13px; color: #64748b;">rayon géofencing par défaut</div>
+                </td>
+                <td style="width: 25%; padding: 10px;">
+                    <div style="font-size: 26px; color: #0f172a; font-weight: 700; margin-bottom: 4px;">3</div>
+                    <div style="font-size: 13px; color: #64748b;">modules Odoo complémentaires</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <h2 style="color: #1e1b4b; font-size: 24px; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <span style="color: #4f46e5; margin-right: 8px;">&#9632;</span> Architecture
+        </h2>
+        <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 20px;">
+            Pas de boîtier propriétaire, pas de badge, pas de NFC. N'importe quel appareil avec une caméra devient une borne opérationnelle.
+        </p>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #4f46e5;">
+                        <div style="font-size: 13px; font-weight: 600; color: #4f46e5; font-family: monospace; margin-bottom: 8px;">hr_attendance_base</div>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Base géofencing partagée — coordonnées du lieu de travail, commutateur « Lieu actif », distance autorisée, portail GPS, drapeau « Hors périmètre ».</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #06b6d4;">
+                        <div style="font-size: 13px; font-weight: 600; color: #06b6d4; font-family: monospace; margin-bottom: 8px;">hr_face_attendance</div>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Encodage facial dlib 128D, page kiosque web, endpoints de reconnaissance. Cœur de la solution.</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #10b981;">
+                        <div style="font-size: 13px; font-weight: 600; color: #10b981; font-family: monospace; margin-bottom: 8px;">hr_attendance_mobile_app</div>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Backend API mobile — auth, pointage, congés, file d'attente hors ligne. Réutilise la même base géofencing.</p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- FONCTIONNALITÉS CLÉS -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <h2 style="color: #1e1b4b; font-size: 24px; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <span style="color: #4f46e5; margin-right: 8px;">&#9632;</span> Fonctionnalités clés
+        </h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #4f46e5;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">🧠 Reconnaissance faciale dlib</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Encodage 128 dimensions, tolérance configurable (défaut 0,5), calcul automatique à chaque mise à jour de photo.</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #06b6d4;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">📍 Géofencing Haversine</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Distance appareil ↔ lieu de travail calculée côté serveur. Périmètre paramétrable (défaut 100 m).</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #10b981;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">📱 Application Android native</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Kiosque multi-plateforme, file d'attente hors ligne Hive, re-connexion silencieuse automatique via intercepteur Dio.</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #f59e0b;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">🗓 Gestion des congés intégrée</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Solde disponible, 20 dernières demandes, création de nouvelle demande directement depuis l'application kiosque.</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #f59e0b;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">🔐 Sécurité basée sur les rôles</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Page kiosque publique, mais soumission réservée au groupe Responsable RH. Session cookie + intercepteur 401.</p>
+                    </div>
+                </td>
+                <td style="width: 33%; vertical-align: top; padding: 10px;">
+                    <div style="background-color: #fafafa; border-radius: 12px; padding: 24px; border-top: 4px solid #f59e0b;">
+                        <h3 style="margin-top: 0; color: #1e1b4b; font-size: 18px; margin-bottom: 12px;">🗺 Traçabilité GPS en back-office</h3>
+                        <p style="font-size: 14px; color: #64748b; line-height: 1.6; margin: 0;">Coordonnées d'entrée et de sortie enregistrées sur chaque pointage. Boutons carte ouvrent Google Maps.</p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- DÉPENDANCES À INSTALLER -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <h2 style="color: #1e1b4b; font-size: 24px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <span style="color: #4f46e5; margin-right: 8px;">&#9632;</span> Dépendances à Installer
+        </h2>
+        <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 20px;">
+            Le module déclare toutes ses dépendances Odoo et Python — elles sont installées automatiquement. La seule dépendance Odoo à installer avant ce module est <b>hr_attendance_base</b> — installez-la en premier sur une base de données vierge. Elle est déclarée dans le manifeste : lors de l'installation de <b>hr_face_attendance</b>, Odoo l'installe automatiquement si elle est absente. Elle fournit tout le géofencing partagé (coordonnées du lieu de travail, commutateur « Lieu actif », distance autorisée, portail GPS, drapeau « Hors périmètre »), ainsi que la précision décimale <i>Location</i> requise par les champs de coordonnées.
+        </p>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span style="display: inline-block; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 18px; font-size: 13px; color: #334155; font-weight: 600; margin: 5px;">hr_attendance_base</span>
+        </div>
+        <div style="background-color: #eff6ff; padding: 20px; border-left: 5px solid #3b82f6; border-radius: 8px; margin-bottom: 16px;">
+            <strong style="color: #1e3a8a; font-size: 16px; display: block; margin-bottom: 8px;">Bibliothèques Python Requises :</strong>
+            <ul style="margin: 0 0 12px 0; padding-left: 20px; color: #1e40af; font-size: 15px;">
+                <li style="margin-bottom: 6px;"><b>face_recognition</b> (dlib) — encodage et comparaison faciale. Le premier encodage peut prendre quelques secondes.</li>
+                <li style="margin-bottom: 6px;"><b>numpy</b> — calculs vectoriels pour la comparaison des distances faciales entre encodages.</li>
+                <li style="margin-bottom: 6px;"><b>Pillow</b> — décodage et traitement des images.</li>
+            </ul>
+            <p style="margin: 0 0 10px 0; color: #1e40af; font-size: 15px;">
+                <b>dlib</b> est compilé depuis les sources lors de l'installation de <b>face_recognition</b> : il faut donc d'abord installer les outils de build, les en-têtes de développement Python et les bibliothèques de compilation.
+            </p>
+            <div style="background-color: #0f172a; color: #e0e7ff; padding: 14px 18px; border-radius: 8px; font-family: monospace; font-size: 13px; line-height: 1.8; margin-bottom: 10px; overflow-x: auto;">
+                # 1. Outils de build, en-têtes Python et bibliothèques de compilation pour dlib<br>
+                sudo apt-get update<br>
+                sudo apt-get install -y build-essential cmake python3-dev libopenblas-dev liblapack-dev libboost-all-dev<br>
+                <br>
+                # 2. Bibliothèques Python<br>
+                pip install face_recognition numpy Pillow
+            </div>
+            <p style="margin: 0; color: #1e40af; font-size: 14px;">
+                &#128161; Dans l'image Docker officielle <b>odoo:19.0</b> utilisée par ce déploiement, ces bibliothèques sont déjà pré-installées — cette étape ne concerne que les installations manuelles ou les images personnalisées.
+            </p>
+        </div>
+        <div style="background-color: #fef2f2; border-radius: 10px; padding: 14px 20px; margin-top: 16px; border: 1px solid #fecaca;">
+            <p style="margin: 0; color: #991b1b; font-size: 14px; font-weight: 500;">
+                &#9888; La page kiosque utilise <b>getUserMedia</b> (caméra) : elle fonctionne uniquement sur <b>localhost</b> ou en <b>HTTPS</b>. Configurez un tunnel HTTPS (ngrok, Cloudflare Tunnel…) pour les tests distants.
+            </p>
+        </div>
+    </div>
+
+    <!-- GUIDE DE MISE EN SERVICE -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <h2 style="color: #1e1b4b; font-size: 24px; margin-top: 0; margin-bottom: 25px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <span style="color: #4f46e5; margin-right: 8px;">&#9632;</span> Opérationnel en 7 étapes
+        </h2>
+
+        <!-- STEP 1 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Configurer le lieu de travail (géofencing)</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        Dans <strong>Employés → l'employé → Travail</strong>, assignez un Lieu de travail et activez le commutateur <strong>Lieu actif</strong>. Le champ <strong>Géolocalisation</strong> apparaît automatiquement, pré-rempli depuis l'adresse du lieu ou de la société au format <code style="background-color: #f1f5f9; color: #4338ca; padding: 2px 6px; border-radius: 4px;">latitude,longitude</code>. Le bouton <strong>Vérifier le lieu de travail</strong> ouvre ces coordonnées dans Google Maps.
+                    </p>
+                    <img src="stmap.png" alt="Vérification des coordonnées dans Google Maps" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin-top: 12px;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Bouton « Vérifier le lieu de travail » — ouverture des coordonnées dans Google Maps</p>
+                    <img src="geolocation.png" alt="Fiche société — Géolocalisation" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin-top: 16px;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Fiche société — section Géolocalisation (secours si l'employé n'a pas de lieu de travail)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Enregistrer le visage de l'employé</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        Téléchargez une photo claire et de face dans la zone d'image de la fiche employé (champ standard <code style="background-color: #f1f5f9; color: #4338ca; padding: 2px 6px; border-radius: 4px;">image_1920</code>). La sauvegarde recompute automatiquement le champ caché <code style="background-color: #f1f5f9; color: #4338ca; padding: 2px 6px; border-radius: 4px;">face_encoding</code>.
+                    </p>
+                    <img src="face.png" alt="Fiche employé avec photo — encodage facial" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin-top: 12px;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Fiche employé · photo chargée — l'encodage dlib se calcule à la sauvegarde</p>
+                    <p style="background-color: #fef2f2; border-radius: 8px; padding: 10px 14px; margin-top: 16px; border: 1px solid #fecaca; font-size: 14px; color: #991b1b; font-weight: 500;">
+                        &#9888; Les employés sans photo sont silencieusement exclus de la comparaison faciale.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Télécharger et installer l'application Android</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        Envoyez un e-mail à <a href="mailto:contact@amcs.tn" style="color: #4f46e5;">contact@amcs.tn</a> pour recevoir un QR code. Scannez-le pour télécharger <code style="background-color: #f1f5f9; color: #4338ca; padding: 2px 6px; border-radius: 4px;">kiosk-face-attendance.apk</code> depuis <strong>amcs.tn</strong>.
+                    </p>
+                    <img src="scanqrcode.png" alt="Scan QR code" style="max-width: 420px; width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin: 12px auto 0 auto;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Scan QR code</p>
+                    <img src="copy-link.png" alt="Copier le lien APK" style="max-width: 420px; width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin: 16px auto 0 auto;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Copier le lien d'installation</p>
+                    <div style="background-color: #fef2f2; border-radius: 8px; padding: 10px 14px; margin-top: 16px; border: 1px solid #fecaca; font-size: 14px; color: #991b1b; font-weight: 500;">
+                        &#9888; Pour le kiosque web : <code style="background-color: #f1f5f9; color: #4338ca; padding: 2px 6px; border-radius: 4px;">https://votre-serveur:8069/face_attendance</code> avec une session Responsable RH active. Fonctionne uniquement en HTTPS ou localhost.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Accueil du kiosque — choisir l'action</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        L'application affiche deux actions : <strong>Pointage</strong> (entrée/sortie par reconnaissance faciale) et <strong>Demande de congé</strong>.
+                    </p>
+                    <img src="apps-home.png" alt="Écran d'accueil kiosque" style="max-width: 420px; width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin: 12px auto 0 auto;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Écran d'accueil — Pointage ou Congé</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">5</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Autoriser la caméra et la géolocalisation</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        Au premier lancement, autorisez l'accès GPS. Choisissez <strong>Precise</strong> et <strong>While using the app</strong> pour que le géofencing fonctionne correctement.
+                    </p>
+                    <img src="geopermissions.png" alt="Permission GPS Android" style="max-width: 420px; width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin: 12px auto 0 auto;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Permission GPS — choisir « Precise »</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div style="border-bottom: 1px solid #e2e8f0; padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">6</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Résultats — Accepté ou Refusé</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        ✅ Entrée ou sortie enregistrée (fond vert avec nom + action). ⚠️ Refus géofencing avec la distance réelle indiquée.
+                    </p>
+                    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                        <div class="result-card" style="flex: 1; min-width: 200px; max-width: 420px;">
+                            <img src="confirm.png" alt="Entrée enregistrée" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block;">
+                            <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">✅ Entrée enregistrée</p>
+                        </div>
+                        <div class="result-card" style="flex: 1; min-width: 200px; max-width: 420px;">
+                            <img src="refuser.png" alt="Refus géofencing" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block;">
+                            <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">⚠️ Refus géofencing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div style="padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">7</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Vérifier les pointages et les congés en back-office</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        Dans <strong>Présences → Présences</strong>, chaque ligne affiche l'employé, les heures d'entrée/sortie, la durée et le bouton carte GPS. L'onglet <strong>Demande de congé</strong> dans l'application affiche le solde disponible et permet de soumettre une nouvelle demande.
+                    </p>
+                    <img src="pointage.png" alt="Liste des présences Odoo" style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin-top: 12px;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Vue Présences Odoo — bouton GPS par pointage, surlignage hors périmètre</p>
+                </div>
+            </div>
+        </div>
+
+         <!-- STEP 8 -->
+        <div style="padding: 25px 0;">
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #eff6ff; border: 1px solid #4f46e5; color: #4f46e5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">8</div>
+                <div style="flex-grow: 1;">
+                    <div style="font-size: 18px; font-weight: 600; color: #1e1b4b; margin-bottom: 8px;">Demande de congé</div>
+                    <p style="font-size: 16px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+                        L'utilisateur connecté peut choisir un employé de la liste, afficher son solde de congés et soumettre une nouvelle demande de congé directement depuis l'application.
+                    </p>
+                    <img src="conge.png" alt="Écran congés avec solde et demandes" style="max-width: 420px; width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; display: block; margin: 16px auto 0 auto;">
+                    <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 6px;">Demande de congé — solde disponible + formulaire</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SÉCURITÉ -->
+    <div style="background-color: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #e2e8f0;">
+        <h2 style="color: #1e1b4b; font-size: 24px; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+            <span style="color: #4f46e5; margin-right: 8px;">&#9632;</span> Liveness detection — feuille de route
+        </h2>
+        <div style="background-color: #fef2f2; border-radius: 10px; padding: 14px 20px; border: 1px solid #fecaca;">
+            <p style="margin: 0; color: #991b1b; font-size: 15px; font-weight: 500;">
+                <strong style="color: #991b1b;">Version 1 — matching facial uniquement.</strong> Cette version effectue la reconnaissance par correspondance d'encodage dlib. Elle ne comporte pas de <em>liveness detection</em> : une photo imprimée pourrait théoriquement être présentée à la caméra. Le kiosque doit être supervisé par un Responsable RH — ce qui est déjà requis pour soumettre. <strong style="color: #991b1b;">La détection de vivacité multi-images est prévue pour une version future.</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- CTA / CONTACT -->
+    <div style="text-align: center; margin-top: 40px; background-color: #0f172a; padding: 50px 30px; border-radius: 16px; color: white;">
+        <h2 style="color: white; font-size: 26px; margin-top: 0; margin-bottom: 15px;">Besoin d'aide ou d'un déploiement sur mesure ?</h2>
+        <p style="color: #cbd5e1; font-size: 16px; max-width: 600px; margin: 0 auto 30px auto;">
+            Notre équipe d'experts Odoo vous accompagne dans le déploiement, la personnalisation ou l'intégration de vos modules de pointage.
+        </p>
+        <div style="text-align: center;">
+            <a href="mailto:contact@amcs.tn" style="display: inline-block; width: 280px; text-decoration: none; margin: 8px;">
+                <div style="background-color: #4f46e5; color: white; padding: 14px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                    ✉ contact@amcs.tn
+                </div>
+            </a>
+            <div style="display: inline-block; width: 280px; text-decoration: none; margin: 8px;">
+                <div style="background-color: transparent; color: white; padding: 14px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid rgba(255,255,255,0.3);">
+                    🌐 amcs.tn
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; padding: 20px; color: #64748b; font-size: 13px;">
+        © 2026 Ahmed Mnasri — AMCS · <a href="https://amcs.tn" style="color: #4f46e5;">amcs.tn</a> · Module Odoo 19
+    </div>
+
+</div>
+
+</body>
+</html>
