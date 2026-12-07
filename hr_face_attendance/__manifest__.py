@@ -19,9 +19,9 @@
     'version': '19.0.1.3.0',
 
     # any module necessary for this one to work correctly
-    # geofencing (employee GPS, allowed distance) comes from hr_attendance_base
+    # geofencing (employee GPS, allowed distance) comes from amcs_attendance_base
     # hr_holidays backs the session-auth kiosk time off endpoints
-    'depends': ['hr_attendance_base', 'hr_holidays', 'web'],
+    'depends': ['amcs_attendance_base', 'hr_holidays', 'web'],
     'external_dependencies': {
         'python': ['numpy', 'face_recognition'],
     },

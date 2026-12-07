@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Face recognition fields for hr.employee and the kiosk tolerance setting.
 # The geofencing code (hr_attendance_geolocation.py, hr_employee_geolocation.py)
-# moved to hr_attendance_base.
+# moved to amcs_attendance_base.
 from odoo import _, api, fields, models
 
 import base64
@@ -59,7 +59,7 @@ class HrEmployee(models.Model):
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
-    # The "Allowed Distance" geofencing setting lives in hr_attendance_base.
+    # The "Allowed Distance" geofencing setting lives in amcs_attendance_base.
     kiosk_tolerance = fields.Float(
         string='Kiosk Face Tolerance',
         default=0.5,
