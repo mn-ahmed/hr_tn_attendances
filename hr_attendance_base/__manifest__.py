@@ -31,6 +31,7 @@ Used by hr_attendance_mobile_app and hr_face_attendance.
         'views/hr_attendance_tree.xml',
         'views/res_config_settings.xml',
     ],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'auto_install': False,
     'application': False,
