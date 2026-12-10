@@ -20,7 +20,7 @@ Per-employee geofencing for attendance:
 Used by hr_attendance_mobile_app and amcs_hr_face_attendance.
 """,
     'version': '19.0.1.1.0',
-    'license': 'AGPL-3',
+    'license': 'OPL-1',
     'price': 5,
     'currency': 'USD',
     'author': "Ahmed Mnasri",
