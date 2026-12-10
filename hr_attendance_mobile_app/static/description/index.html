@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HR Attendance Mobile App - Odoo 19</title>
+</head>
+<body style="margin: 0; background-color: #f8fafc; color: #172033; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6;">
+
+<div style="max-width: 1180px; margin: 0 auto; background-color: #f8fafc;">
+
+    <!-- Hero -->
+    <section class="oe_container" style="padding: 0; background-color: #111a2e; border-bottom: 4px solid #22c8e5;">
+        <div style="padding: 34px 38px 38px; text-align: center;">
+            <h1 style="margin: 22px 0 14px; color: #ffffff; font-size: 34px; line-height: 1.25;">Mobile attendance and time off, connected directly to Odoo</h1>
+            <p style="max-width: 850px; margin: 0 auto; color: #cbd5e1; font-size: 18px;">
+                A dedicated Odoo 19 backend for employee mobile applications: personal token access, GPS check-in and check-out, geofencing, attendance status, leave balances, and leave requests.
+            </p>
+            <div style="margin-top: 24px;">
+                <span style="display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 20px; background-color: #22c8e5; color: #082f49; font-size: 13px; font-weight: 700;">Odoo 19</span>
+                <span style="display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 20px; background-color: #176b87; color: #ffffff; font-size: 13px; font-weight: 600;">Mobile API</span>
+                <span style="display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 20px; background-color: #176b87; color: #ffffff; font-size: 13px; font-weight: 600;">GPS Geofencing</span>
+                <span style="display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 20px; background-color: #176b87; color: #ffffff; font-size: 13px; font-weight: 600;">Time Off</span>
+                <span style="display: inline-block; margin: 4px; padding: 6px 14px; border-radius: 20px; background-color: #176b87; color: #ffffff; font-size: 13px; font-weight: 600;">English &amp; French</span>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 30px 24px 0;">
+
+        <!-- Overview -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 30px 32px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h2 style="margin: 0 0 12px; color: #123c5a; font-size: 25px;">One backend for everyday employee self-service</h2>
+            <p style="margin: 0; color: #475569; font-size: 16px;">
+                Employees authenticate with a personal mobile token generated from their Odoo employee record. The API returns their profile and current attendance state, prevents duplicate check-ins or invalid check-outs, and records attendance using Odoo's standard HR data. Time-off operations use the same employee, company, leave types, allocations, and approval rules already configured in Odoo.
+            </p>
+        </section>
+
+        <!-- Key features -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 30px 32px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h2 style="margin: 0 0 22px; padding-bottom: 10px; color: #123c5a; font-size: 25px; border-bottom: 2px solid #e0f2fe;">Key features</h2>
+            <table role="presentation" style="width: 100%; border-collapse: separate; border-spacing: 12px; margin: -12px;">
+                <tr>
+                    <td style="width: 50%; vertical-align: top; padding: 22px; background-color: #f0f9ff; border-top: 4px solid #0891b2; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #164e63; font-size: 18px;">Mobile check-in and check-out</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">Create and close standard Odoo attendance records with server-side timestamps. Open attendances are checked before each operation to avoid duplicate entries and invalid check-outs.</p>
+                    </td>
+                    <td style="width: 50%; vertical-align: top; padding: 22px; background-color: #f0f9ff; border-top: 4px solid #0891b2; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #164e63; font-size: 18px;">GPS geofencing before attendance</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">When Active Location is enabled, the server validates the device position before saving attendance. Missing, invalid, or out-of-range coordinates refuse the operation with a clear message.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top; padding: 22px; background-color: #f8fafc; border-top: 4px solid #2563eb; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #1e3a8a; font-size: 18px;">Attendance traceability</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">Store check-in and check-out latitude/longitude on each attendance. HR users can review out-of-range rows and open captured coordinates in Google Maps from the attendance list.</p>
+                    </td>
+                    <td style="vertical-align: top; padding: 22px; background-color: #f8fafc; border-top: 4px solid #2563eb; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #1e3a8a; font-size: 18px;">Employee profile and live status</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">Expose the employee's name, job, department, work contact details, PNG/JPEG photo, language, checked-in state, and latest check-in through dedicated API endpoints.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top; padding: 22px; background-color: #f0fdf4; border-top: 4px solid #16a34a; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #14532d; font-size: 18px;">Leave balances and requests</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">Show company-specific leave types, allocated and remaining amounts, approval requirements, request units, and the latest 20 requests. Employees can submit dated leave requests with an optional description.</p>
+                    </td>
+                    <td style="vertical-align: top; padding: 22px; background-color: #f0fdf4; border-top: 4px solid #16a34a; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #14532d; font-size: 18px;">Personal mobile credentials</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">HR Managers generate a random, read-only token on each employee form. Regenerating it replaces the previous credential. Login attempts are throttled per IP address.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="vertical-align: top; padding: 22px; background-color: #fff7ed; border-top: 4px solid #ea580c; border-radius: 10px;">
+                        <h3 style="margin: 0 0 8px; color: #7c2d12; font-size: 18px;">Localized employee experience</h3>
+                        <p style="margin: 0; color: #475569; font-size: 14px;">Responses expose the employee language, and leave types are read using the linked user's language or the employee language. French translations are included for mobile-facing labels and server messages, with English as the source language.</p>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Configuration -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 30px 32px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h2 style="margin: 0 0 20px; padding-bottom: 10px; color: #123c5a; font-size: 25px; border-bottom: 2px solid #e0f2fe;">Configuration</h2>
+
+            <div style="padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;"><span style="display: inline-block; min-width: 28px; color: #0891b2;">1.</span> Install the module and its Odoo dependencies</h3>
+                <p style="margin: 0 0 10px 28px; color: #475569; font-size: 15px;">Install <strong>HR Attendance Mobile App</strong>. Odoo automatically installs the declared dependencies <code style="color: #0e7490;">amcs_attendance_base</code> and <code style="color: #0e7490;">hr_holidays</code> when they are available in the addons path.</p>
+                <p style="margin: 0 0 0 28px; color: #475569; font-size: 15px;">The shared base supplies HR, Attendance, geolocation fields, geofencing, map actions, and the Allowed Distance setting. This addon itself declares no additional Python dependencies.</p>
+                <div style="margin: 18px 0 0 28px;">
+                    <img src="img/install.png" alt="Install HR Attendance Mobile App and HR Attendance Base from the Odoo Apps list" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;"><span style="display: inline-block; min-width: 28px; color: #0891b2;">2.</span> Set the allowed attendance distance</h3>
+                <p style="margin: 0 0 0 28px; color: #475569; font-size: 15px;">Open <strong>Attendances → Configuration → Settings</strong> and set <strong>Allowed Distance</strong> under Company Location. The value is expressed in meters and defaults to 100 m.</p>
+                <div style="margin: 18px 0 0 28px;">
+                    <img src="img/position.png" alt="Allowed Distance setting under Company Location in Attendance settings" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;"><span style="display: inline-block; min-width: 28px; color: #0891b2;">3.</span> Configure each employee's work location</h3>
+                <p style="margin: 0 0 0 28px; color: #475569; font-size: 15px;">On the employee form, enable <strong>Active Location</strong> and enter <strong>Geo Location</strong> as <code style="color: #0e7490;">latitude,longitude</code>. The location can be prefilled from the work address, with the company address as fallback. Use <strong>Check workplace</strong> to verify it in Google Maps. Disable Active Location for employees who should not be geofenced.</p>
+                <div style="margin: 18px 0 0 28px;">
+                    <img src="img/location.png" alt="Active Location and Geo Location fields on the employee form" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;"><span style="display: inline-block; min-width: 28px; color: #0891b2;">4.</span> Generate the employee's mobile token</h3>
+                <p style="margin: 0 0 0 28px; color: #475569; font-size: 15px;">As an HR Manager, open <strong>Employees → Employee → HR Settings → Mobile App Access</strong>, click <strong>Generate Mobile Token</strong>, and save. Provide the token to the employee through a secure channel and configure it in the compatible mobile client.</p>
+                <div style="margin: 18px 0 0 28px;">
+                    <img src="img/token.png" alt="Generate Mobile Token button and Mobile App Token on the employee HR Settings tab" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;"><span style="display: inline-block; min-width: 28px; color: #0891b2;">5.</span> Prepare time off and mobile permissions</h3>
+                <p style="margin: 0 0 0 28px; color: #475569; font-size: 15px;">Open <strong>Time Off → Configuration → Time Off Types</strong>, assign the appropriate company to each leave type, and configure allocations as usual. The mobile app lists leave types explicitly assigned to the employee's company. Allow location access on the mobile device; inaccurate indoor GPS may require a suitable allowed distance.</p>
+                <div style="margin: 18px 0 0 28px;">
+                    <img src="img/leave_type.png" alt="Company assignment on leave types in Odoo Time Off configuration" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+        </section>
+
+        <!-- Company behavior -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 22px 28px; background-color: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; border-radius: 10px;">
+            <h2 style="margin: 0 0 8px; color: #1e3a8a; font-size: 20px;">Single-company initialization</h2>
+            <p style="margin: 0; color: #1e40af; font-size: 14px;">On a database containing exactly one company, module initialization assigns that company to employees without one and to custom leave types without one. Standard Odoo leave types supplied as module data remain company-less and are deliberately excluded from the mobile leave-type list. Existing company assignments are not changed.</p>
+        </section>
+
+        <!-- Mobile application usage -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 30px 32px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h2 style="margin: 0 0 8px; color: #123c5a; font-size: 25px;">How to use the mobile application</h2>
+            <p style="margin: 0 0 22px; color: #64748b; font-size: 15px;">Employee guide for the <strong>Odoo Self Attendance</strong> Flutter companion app.</p>
+
+            <div style="padding: 20px; margin-bottom: 16px; background-color: #f0f9ff; border-left: 4px solid #0891b2; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #155e75; font-size: 18px;">1. Download and install the mobile application</h3>
+                <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 15px;">
+                    <li style="margin-bottom: 7px;">Scan the QR code below with your Android phone's camera or a QR-code scanner.</li>
+                    <li style="margin-bottom: 7px;">Open the AMCS download link displayed by the scanner and download the application package.</li>
+                    <li style="margin-bottom: 7px;">Open the downloaded APK file and follow the Android installation prompts. If requested, allow installation from this source for the AMCS package you just downloaded.</li>
+                    <li>When installation is complete, open <strong>Odoo Self Attendance</strong> and continue with the sign-in step below.</li>
+                </ul>
+                <div style="margin: 18px auto 0; max-width: 420px;">
+                    <img src="img/scan_qrcode.png" alt="Scan the QR code and open the AMCS link to download the mobile application" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 20px; margin-bottom: 16px; background-color: #f8fafc; border-left: 4px solid #2563eb; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #1e3a8a; font-size: 18px;">2. Sign in with the employee token</h3>
+                <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 15px;">
+                    <li style="margin-bottom: 7px;">Open the app and enter the Odoo server URL, for example <code style="color: #0e7490;">https://your-odoo-server</code>. Enter the base URL without an API path.</li>
+                    <li style="margin-bottom: 7px;">Wait for database detection. A single database is selected automatically; if several are available, choose the correct one. If database listing is disabled, enter the database name manually.</li>
+                    <li style="margin-bottom: 7px;">Paste the personal token generated on the employee form, then tap <strong>Sign in</strong>.</li>
+                    <li>The server URL, database, and token are remembered on the device. On later launches, a saved token opens the attendance screen directly.</li>
+                </ul>
+                <div style="margin: 18px 0 0;">
+                    <img src="img/signin.png" alt="Mobile app sign-in with Odoo server URL, database, and employee authentication token" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 20px; margin-bottom: 16px; background-color: #f8fafc; border-left: 4px solid #2563eb; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #1e3a8a; font-size: 18px;">3. Review the attendance screen</h3>
+                <p style="margin: 0; color: #475569; font-size: 15px;">After sign-in, the app loads the employee's photo, name, job position, current checked-in/checked-out state, and latest check-in. The main button changes according to the current state.</p>
+                <div style="margin: 18px auto 0; max-width: 420px;">
+                    <img src="img/attendance_screen.png" alt="Attendance screen showing the employee currently checked in and the Check out button" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 20px; margin-bottom: 16px; background-color: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #14532d; font-size: 18px;">4. Check in or check out</h3>
+                <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 15px;">
+                    <li style="margin-bottom: 7px;">Turn on the device's location services and grant location permission when requested. The app obtains the current GPS position for both check-in and check-out.</li>
+                    <li style="margin-bottom: 7px;">Tap <strong>Check in</strong> when checked out, or <strong>Check out</strong> when checked in.</li>
+                    <li>After a successful operation, the app refreshes the attendance state. Permission, network, duplicate-attendance, or geofencing errors appear on screen; an out-of-range operation is refused by Odoo.</li>
+                </ul>
+                <div style="margin: 18px auto 0; max-width: 420px;">
+                    <img src="img/Check_in_out.png" alt="Android location permission prompt with Precise and While using the app options" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                </div>
+            </div>
+
+            <div style="padding: 20px; margin-bottom: 16px; background-color: #fff7ed; border-left: 4px solid #ea580c; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #7c2d12; font-size: 18px;">5. Check leave balance and request time off</h3>
+                <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 15px;">
+                    <li style="margin-bottom: 7px;">Tap the <strong>Time Off</strong> beach icon in the top bar. The balance card displays the total remaining days for day-based leave types.</li>
+                    <li style="margin-bottom: 7px;">Under <strong>New request</strong>, select a leave type and start date. Optionally choose an end date and enter a description or notes. If no end date is selected, Odoo uses the start date.</li>
+                    <li style="margin-bottom: 7px;">Tap <strong>Send request</strong>. The app displays a confirmation and reloads the balance and requests.</li>
+                    <li>Review requests awaiting approval in <strong>Pending requests</strong>. Pull down the screen or tap the refresh icon to reload the data. If no leave type is available, contact HR to check the company assignment.</li>
+                </ul>
+                <table role="presentation" style="width: 100%; max-width: 860px; margin: 18px auto 0; border-collapse: separate; border-spacing: 12px;">
+                    <tr>
+                        <td style="width: 50%; vertical-align: top; padding: 0;">
+                            <img src="img/leave_balance.png" alt="Time off screen with the leave balance and new request form" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                        </td>
+                        <td style="width: 50%; vertical-align: top; padding: 0;">
+                            <img src="img/pending_requests.png" alt="Time off screen showing a pending sick leave request" style="display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="padding: 20px; background-color: #f8fafc; border-left: 4px solid #64748b; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px; color: #334155; font-size: 18px;">6. Log out</h3>
+                <p style="margin: 0; color: #475569; font-size: 15px;">Tap the logout icon in the top bar to remove the saved token from the device and return to the sign-in screen. The server URL and database remain saved for convenience. Logging out does not invalidate the token in Odoo; regenerate it from the employee form when the credential itself must be replaced.</p>
+            </div>
+
+            <p style="margin: 18px 0 0; padding: 14px 18px; background-color: #eff6ff; color: #1e40af; border-radius: 8px; font-size: 14px;"><strong>Language:</strong> the application interface follows the employee language returned by Odoo. English employee accounts use English; the other supported interface is French.</p>
+        </section>
+
+        <!-- Security -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 30px 32px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h2 style="margin: 0 0 16px; color: #123c5a; font-size: 25px;">Access and security notes</h2>
+            <ul style="margin: 0; padding-left: 22px; color: #475569; font-size: 15px;">
+                <li style="margin-bottom: 9px;">Treat each mobile token as a password: do not share it between employees or embed it in source code.</li>
+                <li style="margin-bottom: 9px;">Use HTTPS in production to protect credentials, employee information, GPS coordinates, and attendance operations.</li>
+                <li style="margin-bottom: 9px;">Regenerate an employee's token when a device is lost or access must be replaced; only the latest token remains valid.</li>
+                <li>The login endpoint allows up to 10 attempts per IP address within a 10-minute in-memory window.</li>
+            </ul>
+        </section>
+
+        <!-- Current limitations -->
+        <section class="oe_container" style="margin-bottom: 24px; padding: 24px 28px; background-color: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 10px;">
+            <h2 style="margin: 0 0 10px; color: #92400e; font-size: 22px;">Current kiosk and offline scope</h2>
+            <p style="margin: 0 0 10px; color: #78350f; font-size: 15px;"><strong>Face recognition is not yet operational.</strong> The <code>/api/kiosk/face_check</code> endpoint currently returns <code>SERVICE_NOT_READY</code>; it is an integration point for a separate face-recognition service, not a working face attendance feature.</p>
+            <p style="margin: 0; color: #78350f; font-size: 15px;">The offline-sync model, unique offline UUID constraint, replay lookup, and captured-face field provide a data foundation only. They do not yet constitute a complete offline face-attendance or synchronization workflow. Standard token-based mobile check-in/check-out and time-off APIs are independent of this future integration.</p>
+        </section>
+
+        <!-- Contact -->
+        <section class="oe_container" style="margin: 34px 0 0; padding: 40px 30px; background-color: #111a2e; border-radius: 14px; text-align: center;">
+            <h2 style="margin: 0 0 12px; color: #ffffff; font-size: 26px;">Need a mobile client, customization, or deployment support?</h2>
+            <p style="max-width: 680px; margin: 0 auto 24px; color: #cbd5e1; font-size: 16px;">Contact AMCS for integration assistance, a compatible Flutter application, or an attendance solution tailored to your Odoo environment.</p>
+            <a href="mailto:contact@amcs.tn?subject=HR%20Attendance%20Mobile%20App" style="display: inline-block; margin: 6px; padding: 12px 24px; background-color: #22c8e5; color: #082f49; border-radius: 8px; text-decoration: none; font-weight: 700;">contact@amcs.tn</a>
+            <a href="https://amcs.tn" style="display: inline-block; margin: 6px; padding: 12px 24px; background-color: transparent; color: #ffffff; border: 1px solid #64748b; border-radius: 8px; text-decoration: none; font-weight: 600;">amcs.tn</a>
+        </section>
+
+        <div style="padding: 22px; text-align: center; color: #64748b; font-size: 13px;">
+            © 2026 Ahmed Mnasri — AMCS · HR Attendance Mobile App for Odoo 19
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- Mobile App Access only: geolocation UI moved to hr_attendance_base -->
+     <record id="inherit_view_employee_form" model="ir.ui.view">
+       <field name="name">view.emplyee.form.inherit.mobile_token</field>
+       <field name="model">hr.employee</field>
+       <field name="inherit_id" ref="hr.view_employee_form"/>
+       <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                 <group string="Mobile App Access" >
+                     <group>
+                           <button name="action_generate_mobile_token" string="Generate Mobile Token" type="object" class="oe_highlight" groups="hr.group_hr_manager"/>
+                     </group>
+                     <group>
+                         <field name="mobile_token"/>
+                     </group>
+                 </group>
+            </xpath>
+        </field>
+   </record>
+
+</odoo>

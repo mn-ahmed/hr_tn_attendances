@@ -7,7 +7,7 @@
     'description': "Check In and Check Out using Face Recognition for Any Devices.",
     'installable': True,
     'application': True,
-    'license': 'AGPL-3',
+    'license': 'OPL-1',
     "price": 68,
     "currency": 'USD',
     'author': "Ahmed Mnasri",
