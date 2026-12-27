@@ -28,6 +28,21 @@ class HrAttendance(models.Model):
             self._check_company_range()
         return res
 
+    def _get_allowed_distance_meters(self):
+        """Read the allowed perimeter in meters.
+
+        Odoo 20 removed ``ir.config_parameter.get_param`` and exposes typed
+        getters (``get_int``); older versions (18/19) only provide
+        ``get_param``. Support both so the module stays version-agnostic.
+        """
+        params = self.env['ir.config_parameter'].sudo()
+        if hasattr(params, 'get_int'):
+            return params.get_int(LOCATION_PARAM, default=100)
+        try:
+            return int(params.get_param(LOCATION_PARAM, default=100))
+        except (TypeError, ValueError):
+            return 100
+
     def _compute_distance(self, lat1, lon1, lat2, lon2):
         # Radius of the earth in kilometers
         R = 6371.0
@@ -100,9 +115,7 @@ class HrAttendance(models.Model):
                 "Your work location has no coordinates registered. "
                 "Please contact your HR manager."))
 
-        allowed_distance_meters = int(
-            self.env['ir.config_parameter'].sudo().get_param(
-                LOCATION_PARAM, default=100))
+        allowed_distance_meters = self._get_allowed_distance_meters()
         distance_meters = self._compute_distance(
             location_latitude, location_longitude,
             latitude, longitude) * 1000  # Convert kilometers to meters
@@ -113,9 +126,7 @@ class HrAttendance(models.Model):
                                       allowed_distance_meters))
 
     def _check_company_range(self):
-        allowed_distance_meters = int(
-            self.env['ir.config_parameter'].sudo().get_param(
-                LOCATION_PARAM, default=100))
+        allowed_distance_meters = self._get_allowed_distance_meters()
         for attendance in self:
             employee = attendance.employee_id
             if not employee.active_location:

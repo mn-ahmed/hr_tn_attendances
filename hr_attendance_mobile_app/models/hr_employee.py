@@ -49,20 +49,23 @@ class HrEmployee(models.Model):
                 company.name, len(employees))
 
         # Option B: hand-created leave types without company.
-        LeaveType = self.env['hr.leave.type'].sudo()
-        types = LeaveType.search([('company_id', '=', False)])
-        IrModelData = self.env['ir.model.data'].sudo()
-        odoo_types = set(IrModelData.search([
-            ('model', '=', 'hr.leave.type'),
-            ('res_id', 'in', types.ids),
-        ]).mapped('res_id'))
-        custom_types = types.filtered(lambda t: t.id not in odoo_types)
-        if custom_types:
-            custom_types.write({'company_id': company.id})
-            _logger.info(
-                "hr_attendance_mobile_app: company %s set as default for %d "
-                "custom leave type(s) without company (single-company db)",
-                company.name, len(custom_types))
+        # Up to Odoo 19 leave types live in hr.leave.type; in Odoo 20 they
+        # are hr.work.entry.type records which have no company_id field.
+        if 'hr.leave.type' in self.env:
+            LeaveType = self.env['hr.leave.type'].sudo()
+            types = LeaveType.search([('company_id', '=', False)])
+            IrModelData = self.env['ir.model.data'].sudo()
+            odoo_types = set(IrModelData.search([
+                ('model', '=', 'hr.leave.type'),
+                ('res_id', 'in', types.ids),
+            ]).mapped('res_id'))
+            custom_types = types.filtered(lambda t: t.id not in odoo_types)
+            if custom_types:
+                custom_types.write({'company_id': company.id})
+                _logger.info(
+                    "hr_attendance_mobile_app: company %s set as default for %d "
+                    "custom leave type(s) without company (single-company db)",
+                    company.name, len(custom_types))
 
     mobile_token = fields.Char(string="Mobile App Token", readonly=True, copy=False)
 

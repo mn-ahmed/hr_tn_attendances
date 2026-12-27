@@ -183,7 +183,10 @@ class MobileAppController(http.Controller):
                 vals['in_latitude'] = latitude
                 vals['in_longitude'] = longitude
 
-            request.env['hr.attendance'].sudo().create(vals)
+            # Savepoint: a failure after the INSERT must not leave a
+            # phantom open attendance that blocks future check-ins.
+            with request.env.cr.savepoint():
+                request.env['hr.attendance'].sudo().create(vals)
             return {'success': True}
         except Exception as e:
             _logger.error(f"Check-in error: {e}")
@@ -224,7 +227,8 @@ class MobileAppController(http.Controller):
                 vals['out_latitude'] = latitude
                 vals['out_longitude'] = longitude
 
-            last_attendance.write(vals)
+            with request.env.cr.savepoint():
+                last_attendance.write(vals)
             return {'success': True}
         except Exception as e:
              _logger.error(f"Check-out error: {e}")
@@ -241,14 +245,56 @@ class MobileAppController(http.Controller):
             status=status,
         )
 
+    def _leave_type_model(self):
+        """Model holding leave types: ``hr.leave.type`` up to Odoo 19,
+        ``hr.work.entry.type`` from Odoo 20 (``hr.leave.type`` was merged
+        into work entry types)."""
+        if 'hr.leave.type' in request.env:
+            return 'hr.leave.type'
+        return 'hr.work.entry.type'
+
+    def _leave_link_field(self):
+        """Field on ``hr.leave`` pointing to the leave type."""
+        if 'work_entry_type_id' in request.env['hr.leave']._fields:
+            return 'work_entry_type_id'
+        return 'holiday_status_id'
+
     def _leave_types_for_employee(self, employee):
-        """Leave types of the employee's company only, as shown in the
-        backend Time Off list view (generic company-less types such as the
-        default English ones are deliberately excluded)."""
-        return self._lang_env('hr.leave.type', employee).search(
-            [('company_id', '=', employee.company_id.id)],
-            order='sequence, id',
-        )
+        """Leave types available to the employee, matching the backend
+        Time Off list view.
+
+        Up to Odoo 19: leave types of the employee's company only (generic
+        company-less types such as the default English ones are excluded).
+        Odoo 20: work entry types have no company; reproduce Odoo's own
+        allowed-types logic (selectable in Time Off + company country
+        filter, falling back to country-less types)."""
+        model = self._leave_type_model()
+        LeaveType = self._lang_env(model, employee)
+        if model == 'hr.leave.type':
+            return LeaveType.search(
+                [('company_id', '=', employee.company_id.id)],
+                order='sequence, id',
+            )
+        # Odoo 20: work entry types are shared by all countries/companies.
+        # Show the types the employee actually has a validated allocation
+        # for (the cards of the backend Time Off dashboard). Fall back to
+        # the country-based selectable types when there is no allocation.
+        allocated_types = request.env['hr.leave.allocation'].sudo().search([
+            ('employee_id', '=', employee.id),
+            ('state', '=', 'validate'),
+        ]).mapped('work_entry_type_id').ids
+        domain = [('id', 'in', allocated_types)]
+        if not allocated_types:
+            if 'time_off_selectable' in LeaveType._fields:
+                domain.append(('time_off_selectable', '=', True))
+            if 'country_id' in LeaveType._fields:
+                country = employee.company_id.country_id
+                if country and LeaveType.search_count(
+                        [('country_id', '=', country.id)], limit=1):
+                    domain.append(('country_id', '=', country.id))
+                else:
+                    domain.append(('country_id', '=', False))
+        return LeaveType.search(domain, order='sequence, id')
 
     @http.route('/api/leave/balance', type='http', auth='public', methods=['GET'], csrf=False)
     def leave_balance(self, **kwargs):
@@ -270,15 +316,23 @@ class MobileAppController(http.Controller):
 
             # _get_consumed_leaves nests values as
             # [employee][leave_type][allocation] -> {max_leaves, remaining_leaves, ...}
+            # Odoo 20 prefixes those keys with the primary unit
+            # (days_/hours_); older versions do not.
             for lt in types:
                 allocated = 0.0
                 remaining = 0.0
+                unit = getattr(lt, 'unit_of_measure', None) or (
+                    'hour' if getattr(lt, 'request_unit', 'day') == 'hour'
+                    else 'day')
+                prefix = 'hours' if unit == 'hour' else 'days'
                 per_employee = consumed.get(employee) or {}
                 per_alloc = per_employee.get(lt) or {}
                 for allocation, vals in per_alloc.items():
                     vals = vals if isinstance(vals, dict) else {}
-                    allocated += vals.get('max_leaves', 0.0) or 0.0
-                    remaining += vals.get('remaining_leaves', 0.0) or 0.0
+                    allocated += (vals.get(f'{prefix}_max_leaves',
+                                           vals.get('max_leaves', 0.0)) or 0.0)
+                    remaining += (vals.get(f'{prefix}_remaining_leaves',
+                                           vals.get('remaining_leaves', 0.0)) or 0.0)
                 balances[lt.id] = (allocated, remaining)
 
         leave_types = []
@@ -295,8 +349,13 @@ class MobileAppController(http.Controller):
                 'request_unit': lt.request_unit or 'day',
             })
             # Only day-based types contribute to the global "days" balance,
-            # otherwise hourly types would corrupt the count.
-            if lt.request_unit == 'day':
+            # otherwise hourly types would corrupt the count. Odoo 20
+            # exposes the unit explicitly and uses "half_day" as duration
+            # type for day-based leaves too.
+            if 'unit_of_measure' in lt._fields:
+                if lt.unit_of_measure == 'day':
+                    total_remaining += remaining
+            elif lt.request_unit == 'day':
                 total_remaining += remaining
 
         return self._json_response({
@@ -314,6 +373,7 @@ class MobileAppController(http.Controller):
         if not employee:
             return self._json_response({'success': False, 'message': _("Unauthorized")}, status=401)
 
+        link_field = self._leave_link_field()
         leaves = self._lang_env('hr.leave', employee).search(
             [('employee_id', '=', employee.id)],
             order='request_date_from desc, id desc',
@@ -321,7 +381,7 @@ class MobileAppController(http.Controller):
         )
         data = [{
             'id': leave.id,
-            'type': leave.holiday_status_id.name or '',
+            'type': getattr(leave, link_field).name or '',
             'number_of_days': leave.number_of_days or 0.0,
             'date_from': str(leave.request_date_from or ''),
             'date_to': str(leave.request_date_to or ''),
@@ -351,10 +411,11 @@ class MobileAppController(http.Controller):
         if not date_from_str:
             return {'success': False, 'message': _("Missing start date")}
 
-        leave_type = self._lang_env('hr.leave.type', employee).browse(int(type_id))
+        leave_type_model = self._leave_type_model()
+        leave_type = self._lang_env(leave_type_model, employee).browse(int(type_id))
         if not leave_type.exists():
             return {'success': False, 'message': _("Invalid leave type")}
-        if leave_type.company_id and leave_type.company_id != employee.company_id:
+        if leave_type not in self._leave_types_for_employee(employee):
             return {'success': False, 'message': _("Leave type not available for your company")}
 
         try:
@@ -373,7 +434,7 @@ class MobileAppController(http.Controller):
 
         vals = {
             'employee_id': employee.id,
-            'holiday_status_id': leave_type.id,
+            self._leave_link_field(): leave_type.id,
             'request_date_from': date_from,
             'request_date_to': date_to,
         }
