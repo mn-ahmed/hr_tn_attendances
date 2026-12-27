@@ -5,7 +5,7 @@
     "name": "HR Attendance Mobile App",
     "summary": """
         Backend API for Flutter HR Attendance Mobile App""",
-    "version": "19.0.1.1.0",
+    "version": "20.0.1.1.0",
     'license': 'OPL-1',
     "author": "Ahmed Mnasri",
     "website": "https://amcs.tn",
